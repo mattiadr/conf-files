@@ -1,24 +1,14 @@
-ZSH_CONFIG="$HOME/conf-files/zsh"
-alias zshrc="subl $ZSH_CONFIG/zshrc"
+ZSH_CONFIG=$(dirname $(readlink -f /etc/zsh/zshrc))
 
 ##########
 # config #
 ##########
-fpath=($HOME/conf-files/zsh/zsh_completions $fpath)
 
-# keybinds
-bindkey -e
-bindkey "^[[4h"   overwrite-mode                    # ins
-bindkey "^[[P"    delete-char                       # del
-bindkey "^[[H"    beginning-of-line                 # home
-bindkey "^[[4~"   end-of-line                       # end
-#bindkey "^[[5~"                                    # page up
-bindkey "^[[6~"   end-of-history                    # page down
-bindkey "^[[1;5A" history-beginning-search-backward # ctrl + up
-bindkey "^[[1;5B" history-beginning-search-forward  # ctrl + down
-bindkey "^[[1;5C" forward-word                      # ctrl + right
-bindkey "^[[1;5D" backward-word                     # ctrl + left
-bindkey "^H"      backward-kill-word                # ctrl + backspace
+# add completions to fpath
+[[ -d "$ZSH_CONFIG/zsh_completions" ]] && fpath=($ZSH_CONFIG/zsh_completions $fpath)
+
+# Word separators
+WORDCHARS=${WORDCHARS/\/}
 
 # On an ambiguous completion, instead of listing possibilities or beeping,
 # insert the first match immediately.
@@ -53,9 +43,63 @@ setopt auto_continue
 # Beep on error in ZLE.
 setopt no_beep
 
-# completion
+setopt prompt_subst
+
+############
+# keybinds #
+############
+
+# define key dictionary
+typeset -A key
+key[Ins]=${terminfo[kich1]}
+key[Del]=${terminfo[kdch1]}
+key[Home]=${terminfo[khome]}
+key[End]=${terminfo[kend]}
+key[PageUp]=${terminfo[kpp]}
+key[PageDown]=${terminfo[knp]}
+key[CtrlUp]=${terminfo[kUP5]}
+key[CtrlDown]=${terminfo[kDN5]}
+key[CtrlLeft]=${terminfo[kLFT5]}
+key[CtrlRight]=${terminfo[kRIT5]}
+key[CtrlBackSpace]=${terminfo[kBS5]}
+key[CtrlDelete]=${terminfo[kDC5]}
+
+# if you get "cannot bind to an empty key sequence" create the file "key_override"
+# to find the sequence, open a terminal, press ctrl+V, then press the key
+# example: if the terminal shows `^H` you need to add the entry `key[CtrlBackSpace]='^H'`
+[[ -f "$ZSH_CONFIG/key_override" ]] && source $ZSH_CONFIG/key_override
+
+# keybinds
+bindkey -e
+bindkey "${key[Ins]}"           overwrite-mode
+bindkey "${key[Del]}"           delete-char
+bindkey "${key[Home]}"          beginning-of-line
+bindkey "${key[End]}"           end-of-line
+bindkey "${key[PageDown]}"      end-of-history
+bindkey "${key[CtrlUp]}"        history-beginning-search-backward
+bindkey "${key[CtrlDown]}"      history-beginning-search-forward
+bindkey "${key[CtrlLeft]}"      backward-word
+bindkey "${key[CtrlRight]}"     forward-word
+bindkey "${key[CtrlBackSpace]}" backward-kill-word
+bindkey "${key[CtrlDelete]}"    kill-word
+
+# Finally, make sure the terminal is in application mode, when zle is
+# active. Only then are the values from $terminfo valid.
+function zle-line-init () {
+	echoti smkx
+}
+function zle-line-finish () {
+	echoti rmkx
+}
+zle -N zle-line-init
+zle -N zle-line-finish
+
+###############
+# completions #
+###############
+
 autoload -Uz compinit
-compinit
+compinit -u
 zstyle ':completion:*' menu select
 zstyle ':completion:*' completer _expand _complete _ignored
 zstyle ':completion:*' format '%d'
@@ -66,22 +110,11 @@ zstyle ':completion:*' preserve-prefix '//[^/]##/'
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ":completion:*:commands" rehash 1
 
-# vcs
-autoload -Uz vcs_info
-zstyle ':vcs_info:*' enable git
-zstyle ':vcs_info:*' check-for-changes true
-zstyle ':vcs_info:git*' formats "%b %m%u%c"
+################
+# command line #
+################
 
-precmd() {
-	vcs_info
-}
-
-setopt prompt_subst
-
-#######
-# PS1 #
-#######
-
+# PS1
 local c_reset='%f%b'
 local c_pipe='%B%F{yellow}'
 local c_red='%B%F{red}'
@@ -101,8 +134,26 @@ RPS1='${vcs_info_msg_0_}'
 
 PS2="${c_primary}>>${c_reset} "
 
+# vcs
+autoload -Uz vcs_info
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:*' check-for-changes true
+zstyle ':vcs_info:git*' formats "%b %m%u%c"
+
+# precmd
+precmd() {
+	vcs_info
+
+	# print a new line before the prompt, but only if it is not the first line
+	if [ -z "$NEWLINE_BEFORE_PROMPT" ]; then
+		NEWLINE_BEFORE_PROMPT=1
+	else
+		echo
+	fi
+}
+
 ###########
 # aliases #
 ###########
 
-source $ZSH_CONFIG/aliases
+[[ -f "$ZSH_CONFIG/aliases" ]] && source $ZSH_CONFIG/aliases

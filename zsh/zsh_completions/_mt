@@ -1,0 +1,41 @@
+#compdef mt
+
+_commands=(
+	"colla:Simple local collaborator server"
+	"reporting:Upload Obsidian report to GhostWriter"
+)
+
+# _args_colla=(
+# 	'(- *)'{--help,-h}'[display help]'
+# 	'(*)-a[do asd]'
+# )
+
+_args_null=(
+	':select file:_files'
+)
+
+_mt() {
+	_arguments -C -s -S -n \
+		'1:cmd:->cmds' \
+		'*:: :->args'
+
+	case "$state" in
+		(cmds)
+			_describe 'commands' _commands
+		;;
+		(args)
+			local cmd
+			cmd=$words[1]
+			case "$cmd" in
+				(*)
+				_default
+				# _arguments -s : "$_args_null[@]"
+				;;
+			esac
+		;;
+		(*)
+		;;
+	esac
+}
+
+_mt

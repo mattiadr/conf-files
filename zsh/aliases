@@ -22,6 +22,7 @@ alias mv="mv -i"
 alias rm="rm -d --preserve-root"
 alias ln="ln -iv"
 alias du="du -h -d 1"
+alias df="df -h"
 alias less="less -R -F"
 alias py="python"
 alias cower="cower -v"
@@ -36,9 +37,9 @@ alias free="free -h"
 alias chmod="chmod -v"
 alias chown="chown -v"
 alias diff="diff --color=auto"
-alias clip="xclip -selection clipboard"
 alias ip="ip -c"
-alias yay="yay --builddir=/home/mattiadr/builds"
+alias yay="yay --builddir=$HOME/builds"
+alias base64="base64 -w 0"
 
 # git commands
 alias gs="git status"
@@ -67,21 +68,20 @@ fi
 #############
 
 function mkcd {
-	mkdir "$*"
-	if [[ $? -eq 0 ]]; then
-		cd "$*"
-	fi
+	mkdir "$*" && cd "$*"
 }
 
-function pacexpl {
-	out=$(comm -23 <(pacman -Qenq | sort) <(pacman -Qgq base base-devel | cut -d ' ' -f 2 | sort))
-	if [ -t 1 ]; then
-		echo $out | column
-	else
-		echo $out
-	fi
-}
-
-function op {
+function open {
 	xdg-open "$@" &> /dev/null &!
+}
+
+function clip {
+	if [ ! -t 1 ]; then
+		# if stdout is a terminal
+		xclip -out -selection clipboard
+	fi
+	if [ ! -t 0 ]; then
+		# if stdin is a terminal
+		xclip -in -selection clipboard
+	fi
 }

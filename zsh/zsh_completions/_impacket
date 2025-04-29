@@ -1,0 +1,95 @@
+#compdef impacket
+
+# for cmd in $(impacket); do; echo -n "$cmd:" && impacket $cmd 2>/dev/null | pcregrep -M -o1 'usage:[\s\S]*?\n\n(.*?)\n\n'; done | tee out.txt
+_commands=(
+	"addcomputer.py:Adds a computer account to domain"
+	"atexec.py:changepasswd.py:Change or reset passwords over different protocols."
+	"dacledit.py:Python editor for a principal's DACL."
+	"dcomexec.py:Executes a semi-interactive shell using the ShellBrowserWindow DCOM object."
+	"describeTicket.py:Ticket describer. Parses ticket, decrypts the enc-part, and parses the PAC."
+	"dpapi.py:Example for using the DPAPI/Vault structures to unlock Windows Secrets."
+	"DumpNTLMInfo.py:Do ntlm authentication and parse information."
+	"esentutl.py:Extensive Storage Engine utility. Allows dumping catalog, pages and tables."
+	"exchanger.py:A tool to abuse Exchange services"
+	"findDelegation.py:Queries target domain for delegation relationships"
+	"GetADComputers.py:Queries target domain for computer data"
+	"GetADUsers.py:Queries target domain for users data"
+	"getArch.py:Gets the target system's OS architecture version"
+	"Get-GPPPassword.py:Group Policy Preferences passwords finder and decryptor."
+	"GetLAPSPassword.py:Extract LAPS passwords from LDAP"
+	"GetNPUsers.py:There are a few modes for using this script"
+	"getPac.py:<no description>"
+	"getST.py:<no description>"
+	"getTGT.py:Given a password, hash or aesKey, it will request a TGT and save it as ccache"
+	"GetUserSPNs.py:Queries target domain for SPNs that are running under a user account"
+	"goldenPac.py:	the password will be asked, or"
+	"karmaSMB.py:For every file request received, this module will return the pathname contents"
+	"keylistattack.py:<no description>"
+	"kintercept.py:<no description>"
+	"lookupsid.py:<no description>"
+	"machine_role.py:Retrieve a host's role along with its primary domain details."
+	"mimikatz.py:SMB client implementation."
+	"mqtt_check.py:<no description>"
+	"mssqlclient.py:TDS client implementation (SSL supported)."
+	"mssqlinstance.py:Asks the remote host for its running MSSQL Instances."
+	"net.py:SAMR rpc client implementation."
+	"netview.py:<no description>"
+	"ntfs-read.py:NTFS explorer (read-only)"
+	"ntlmrelayx.py:<no description>"
+	"owneredit.py:Python editor for a principal's DACL."
+	"ping6.py:<no description>"
+	"ping.py:<no description>"
+	"psexec.py:PSEXEC like functionality example using RemComSvc."
+	"raiseChild.py:Privilege Escalation from a child domain up to its forest"
+	"rbcd.py:<no description>"
+	"rdp_check.py:Test whether an account is valid on the target host using the RDP protocol."
+	"registry-read.py:Reads data from registry hives."
+	"reg.py:Windows Register manipulation script."
+	"rpcdump.py:Dumps the remote RPC enpoints information via epmapper."
+	"rpcmap.py:Lookups listening MSRPC interfaces."
+	"sambaPipe.py:Samba Pipe exploit"
+	"samrdump.py:This script downloads the list of users for the target system."
+	"secretsdump.py:<no description>"
+	"services.py:Windows Service manipulation script."
+	"smbclient.py:SMB client implementation."
+	"smbexec.py:<no description>"
+	"smbserver.py:<no description>"
+	"sniffer.py:<no description>"
+	"sniff.py:<no description>"
+	"split.py:<no description>"
+	"ticketConverter.py:<no description>"
+	"ticketer.py:Creates a Kerberos golden/silver tickets based on user options"
+	"tstool.py:Terminal Services manipulation tool."
+	"wmiexec.py:Executes a semi-interactive shell using Windows Management Instrumentation."
+	"wmipersist.py:<no description>"
+	"wmiquery.py:<no description>"
+)
+
+_args_null=(
+	':select file:_files'
+)
+
+_impacket() {
+	_arguments -C -s -S -n \
+		'1:cmd:->cmds' \
+		'*:: :->args'
+
+	case "$state" in
+		(cmds)
+			_describe 'commands' _commands
+		;;
+		(args)
+			local cmd
+			cmd=$words[1]
+			case "$cmd" in
+				(*)
+				_arguments -s : "$_args_null[@]"
+				;;
+			esac
+		;;
+		(*)
+		;;
+	esac
+}
+
+_impacket
