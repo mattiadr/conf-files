@@ -13,9 +13,8 @@
 	"hot_exit": false,
 	"ignored_packages":
 	[
-		"Color Highlight",
 		"Color Highlighter",
-		"Vintage"
+		"Vintage",
 	],
 	"match_brackets": false,
 	"match_brackets_angle": false,
@@ -26,5 +25,7 @@
 	"move_to_limit_on_up_down": true,
 	"show_encoding": true,
 	"theme": "Default.sublime-theme",
-	"trim_trailing_white_space_on_save": true
+	"trim_trailing_white_space_on_save": true,
+	"index_files": true,
+	"remember_workspace": false,
 }
