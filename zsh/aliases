@@ -1,7 +1,5 @@
 #!/hint/bash
 
-alias aliases="subl $ZSH_CONFIG/aliases"
-
 ###########
 # aliases #
 ###########
