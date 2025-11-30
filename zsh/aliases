@@ -83,3 +83,16 @@ function clip {
 		xclip -in -selection clipboard
 	fi
 }
+
+function venv {
+	if [ ! -d "venv" ]; then
+		/usr/bin/python -m venv venv || return $?
+	fi
+
+	if [ ! -f "venv/bin/activate" ]; then
+		echo "Activate script does not exist"
+		return 1
+	fi
+
+	source "venv/bin/activate"
+}

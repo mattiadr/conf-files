@@ -4,7 +4,7 @@ ZSH_CONFIG=$(dirname $(readlink -f /etc/zsh/zshrc))
 # config #
 ##########
 
-setopt auto_cd            # change directory just by typing its name
+# setopt auto_cd            # change directory just by typing its name
 setopt auto_continue      # stopped jobs that are removed with disown are sent a CONT signal to make them running
 setopt extended_glob      # treat '#', '~' and '^' as part of patterns for filename generation
 setopt magicequalsubst    # enable filename expansion for arguments of the form ‘anything=expression’
