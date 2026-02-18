@@ -2,6 +2,7 @@ export EDITOR=nano
 export VISUAL=subl
 export PAGER=less
 export GIT_EDITOR=nano
+export LESS="-R -F --mouse"
 
 # disable less search history
 export LESSHISTFILE=/dev/null
