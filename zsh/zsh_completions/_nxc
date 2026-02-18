@@ -1,0 +1,43 @@
+#compdef nxc
+
+_commands=(
+	"ftp"
+	"ldap"
+	"mssql"
+	"nfs"
+	"rdp"
+	"smb"
+	"ssh"
+	"vnc"
+	"winrm"
+	"wmi"
+)
+
+_args_null=(
+	':select file:_files'
+)
+
+_nxc() {
+	_arguments -C -s -S -n \
+		'1:cmd:->cmds' \
+		'*:: :->args'
+
+	case "$state" in
+		(cmds)
+			_describe 'commands' _commands
+		;;
+		(args)
+			local cmd
+			cmd=$words[1]
+			case "$cmd" in
+				(*)
+				_arguments -s : "$_args_null[@]"
+				;;
+			esac
+		;;
+		(*)
+		;;
+	esac
+}
+
+_nxc
