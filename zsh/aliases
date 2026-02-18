@@ -38,6 +38,7 @@ alias diff="diff --color=auto"
 alias ip="ip -c"
 alias yay="yay --builddir=$HOME/builds"
 alias base64="base64 -w 0"
+alias xfreerdp3="xfreerdp3 +clipboard -grab-keyboard +dynamic-resolution"
 
 # git commands
 alias gs="git status"
